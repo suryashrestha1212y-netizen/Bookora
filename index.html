@@ -1,0 +1,2067 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Leon Vasari — Film Archive</title>
+<meta name="description" content="Curved 3D VHS archive for fictional film director Leon Vasari." />
+<meta property="og:title" content="Leon Vasari — Film Archive" />
+<meta property="og:description" content="Curved 3D VHS archive for fictional film director Leon Vasari." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Noto+Sans+JP:wght@500&family=Noto+Serif+SC:wght@700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@800&text=%E6%98%A0%E7%94%BB%E3%81%AE%E8%A8%98%E6%86%B6&display=block" />
+<style>
+  :root {
+    --paper: #ECE8E0;
+    --sheet: #F3F0EA;
+    --ink: #141414;
+    --muted: #6D6A63;
+    --cobalt: #1F3FB0;
+    --rule: rgba(20, 20, 20, .9);
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    --H: min(47vh, 33vw);
+    --cy: 41%;
+    --sans: "Inter Tight", "Noto Sans JP", system-ui, sans-serif;
+    --serif: "Newsreader", Georgia, serif;
+  }
+
+  @media (max-width: 767px) {
+    :root {
+      --H: min(68vw, 40svh);
+      --cy: 43%;
+    }
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  @media (pointer: fine) {
+    body, body * {
+      cursor: none !important;
+    }
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  button:focus-visible, a:focus-visible {
+    outline: 1px solid var(--cobalt);
+    outline-offset: 4px;
+  }
+
+  .lbl {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 10.5px;
+    line-height: 1;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 21px;
+    padding: 0 8px;
+    border: 1px solid var(--rule);
+  }
+
+  /* Paper grain overlay */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: .6;
+    background-size: 220px 220px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Top bar */
+  .top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 76px;
+    padding: 0 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--cobalt);
+    z-index: 30;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand-line {
+    width: 40px;
+    height: 1px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+  }
+
+  .nav a, .nav button {
+    transition: opacity .25s var(--ease);
+  }
+
+  .nav a:hover, .nav button:hover {
+    opacity: .65;
+  }
+
+  .burger {
+    width: 26px;
+    height: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+  }
+
+  .burger span {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  /* Halftone kanji columns */
+  .kanji {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    writing-mode: vertical-rl;
+    font-family: "Noto Sans JP Big", "Noto Sans JP", sans-serif;
+    font-weight: 800;
+    font-size: min(19vh, 12.5vw);
+    line-height: 1.02;
+    letter-spacing: .02em;
+    color: transparent;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(64, 82, 138, .55) 0 36%, transparent 40%),
+      linear-gradient(rgba(110, 122, 160, .26), rgba(110, 122, 160, .26));
+    background-size: 3px 3px, 100% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  .kanji.l {
+    left: 2.4vw;
+    top: 13vh;
+  }
+
+  .kanji.r {
+    right: 2.4vw;
+    top: 9vh;
+  }
+
+  /* Floor shadow */
+  .floor {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(var(--cy) + var(--H) * .47);
+    width: min(96vw, calc(var(--H) * 3.6));
+    height: calc(var(--H) * .26);
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(50% 50% at 50% 40%, rgba(40, 32, 20, .30), rgba(40, 32, 20, .10) 55%, transparent 72%);
+  }
+
+  /* Size probe */
+  #h-probe {
+    position: fixed;
+    left: -9999px;
+    top: 0;
+    width: 1px;
+    height: var(--H);
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Curved 3D VHS shelf */
+  .shelf {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: calc(var(--cy) - var(--H) / 2 - 50px);
+    height: calc(var(--H) + 100px);
+    perspective: 1400px;
+    perspective-origin: 50% 50%;
+    z-index: 10;
+    touch-action: pan-y;
+  }
+
+  .stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+  }
+
+  .tape {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .face {
+    position: absolute;
+    top: calc(var(--H) / -2);
+    height: var(--H);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 2px;
+    background-repeat: no-repeat;
+    overflow: hidden;
+  }
+
+  .face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: var(--shade, 0);
+    pointer-events: none;
+  }
+
+  .sp {
+    left: calc(var(--ws) / -2);
+    width: var(--ws);
+    transform: translateZ(calc(var(--d) / 2));
+  }
+
+  .cv {
+    left: calc(var(--d) / -2);
+    width: var(--d);
+    transform: rotateY(90deg) translateZ(calc(var(--ws) / 2));
+    box-shadow: 0 34px 60px -30px rgba(20, 16, 10, .6);
+  }
+
+  /* Play ring */
+  .play {
+    position: fixed;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--cobalt);
+    background: rgba(236, 232, 224, .8);
+    color: var(--cobalt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 15;
+    transform: translate(-50%, -50%) scale(1);
+    will-change: transform;
+  }
+
+  /* Caption */
+  .cap {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(var(--cy) + var(--H) / 2 + 4.2vh);
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    z-index: 20;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .mask {
+    overflow: hidden;
+    width: min(80vw, 640px);
+    display: grid;
+    justify-items: center;
+  }
+
+  .mask > span {
+    grid-area: 1 / 1;
+    display: block;
+    will-change: transform;
+  }
+
+  .cap-title {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: clamp(28px, 3.4vw, 46px);
+    line-height: 1.06;
+    letter-spacing: -.015em;
+    color: var(--cobalt);
+  }
+
+  .cap-sub {
+    font-size: 9.5px;
+    letter-spacing: .24em;
+    color: var(--cobalt);
+  }
+
+  .cap-rule {
+    width: 18px;
+    height: 1px;
+    background: var(--cobalt);
+  }
+
+  .cap-meta {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 10.5px;
+    line-height: 1;
+    letter-spacing: .08em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  /* Arrows */
+  .arr {
+    position: fixed;
+    top: calc(var(--cy) + var(--H) / 2 + 4.2vh);
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cobalt);
+    z-index: 22;
+    transition: transform .25s var(--ease), opacity .25s var(--ease);
+  }
+
+  .arr.prev {
+    left: calc(50% - min(19vw, 250px) - 22px);
+  }
+
+  .arr.next {
+    left: calc(50% + min(19vw, 250px) - 22px);
+  }
+
+  .arr.prev:hover {
+    transform: translateX(-3px);
+  }
+
+  .arr.next:hover {
+    transform: translateX(3px);
+  }
+
+  /* Timeline */
+  .tl {
+    position: fixed;
+    left: 36px;
+    right: 36px;
+    bottom: 64px;
+    height: 40px;
+    z-index: 25;
+  }
+
+  .tl-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 12px;
+    height: 1px;
+    background: var(--cobalt);
+    opacity: .75;
+    pointer-events: none;
+  }
+
+  .tl-tick {
+    position: absolute;
+    width: 1px;
+    background: var(--cobalt);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .tl-tick.major {
+    top: 0;
+    height: 13px;
+    opacity: .75;
+  }
+
+  .tl-tick.minor {
+    top: 6px;
+    height: 7px;
+    opacity: .4;
+  }
+
+  .tl-yr {
+    position: absolute;
+    top: 22px;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 9.5px;
+    line-height: 1;
+    color: var(--cobalt);
+    transform: translateX(-50%);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  .tl-yr.first {
+    transform: none;
+  }
+
+  .tl-yr.last {
+    transform: translateX(-100%);
+  }
+
+  .tl-dot {
+    position: absolute;
+    top: 12.5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--cobalt);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    will-change: left;
+  }
+
+  /* Footer */
+  .foot {
+    position: fixed;
+    left: 36px;
+    right: 36px;
+    bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--cobalt);
+    z-index: 25;
+  }
+
+  .foot-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .foot-links a:hover {
+    opacity: .65;
+  }
+
+  /* Custom cursor */
+  .cur {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 58px;
+    height: 58px;
+    margin: -29px 0 0 -29px;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    will-change: transform;
+  }
+
+  .cur.vis {
+    opacity: 1;
+  }
+
+  .cur-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    transition: transform .5s var(--ease), background-color .4s var(--ease), border-color .4s var(--ease);
+  }
+
+  .cur-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--ink);
+    transition: transform .4s var(--ease), opacity .4s var(--ease);
+  }
+
+  .cur-lbl {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #fff;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: .12em;
+    line-height: 1.1;
+    opacity: 0;
+    transform: scale(.75);
+    transition: opacity .45s var(--ease), transform .45s var(--ease);
+  }
+
+  .cur.open .cur-ring {
+    transform: scale(1.75);
+    background-color: var(--cobalt);
+    border-color: var(--cobalt);
+  }
+
+  .cur.open .cur-dot {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  .cur.open .cur-lbl {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .cur.spine .cur-ring {
+    transform: scale(.72);
+  }
+
+  .cur.btn .cur-ring {
+    transform: scale(.55);
+  }
+
+  .cur.btn .cur-dot {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  @media (pointer: coarse), (hover: none) {
+    .cur {
+      display: none !important;
+    }
+  }
+
+  /* Detail sheet */
+  .detail {
+    position: fixed;
+    inset: 0;
+    background: var(--sheet);
+    z-index: 60;
+    display: none;
+    overflow: hidden;
+  }
+
+  .detail-close {
+    position: absolute;
+    left: 36px;
+    top: 28px;
+    z-index: 65;
+    color: var(--ink);
+  }
+
+  .detail-brand {
+    position: absolute;
+    right: 36px;
+    top: 28px;
+    z-index: 65;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--cobalt);
+    pointer-events: none;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+    height: 100%;
+    padding: 110px 6vw 56px 7vw;
+    align-items: center;
+  }
+
+  .detail-info {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    max-width: 520px;
+    gap: 18px;
+  }
+
+  .d-mask {
+    overflow: hidden;
+    max-width: 100%;
+  }
+
+  .d-line {
+    display: block;
+    will-change: transform;
+  }
+
+  .detail-sub {
+    color: var(--cobalt);
+  }
+
+  .detail-title {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: clamp(44px, 5.2vw, 80px);
+    line-height: 1.02;
+    letter-spacing: -.03em;
+    color: var(--cobalt);
+    margin: 0;
+  }
+
+  .detail-meta {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: .04em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .detail-syn {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.5;
+    max-width: 42ch;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .detail-credit {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .detail-watch {
+    height: 44px;
+    padding: 0 22px;
+    border: 1px solid var(--cobalt);
+    color: var(--cobalt);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color .3s var(--ease), color .3s var(--ease);
+  }
+
+  .detail-watch:hover {
+    background-color: var(--cobalt);
+    color: var(--sheet);
+  }
+
+  .detail-poster {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  .detail-poster svg {
+    height: min(100%, 78vh);
+    width: auto;
+    max-width: 100%;
+    display: block;
+  }
+
+  /* Secondary archive panels (Films Index / About / Journal / Screening) */
+  .panel {
+    position: fixed;
+    inset: 0;
+    background: var(--sheet);
+    z-index: 70;
+    display: none;
+    overflow-y: auto;
+    padding: 104px 7vw 64px;
+    color: var(--ink);
+  }
+
+  .panel.open {
+    display: block;
+  }
+
+  .panel-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: grid;
+    gap: 28px;
+  }
+
+  .panel-head {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: clamp(32px, 4vw, 54px);
+    line-height: 1.05;
+    letter-spacing: -.025em;
+    color: var(--cobalt);
+    margin: 0;
+  }
+
+  .panel-prose {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 56ch;
+    margin: 0;
+  }
+
+  .film-list {
+    display: grid;
+    border-top: 1px solid rgba(20, 20, 20, .2);
+  }
+
+  .film-row {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    align-items: baseline;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(20, 20, 20, .14);
+    text-align: left;
+    transition: color .25s var(--ease);
+  }
+
+  .film-row:hover {
+    color: var(--cobalt);
+  }
+
+  .film-row-yr {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .film-row-title {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: -.01em;
+  }
+
+  .film-row-jp {
+    font-size: 11px;
+    color: var(--cobalt);
+    letter-spacing: .12em;
+  }
+
+  .screening {
+    position: fixed;
+    inset: 0;
+    background: #101010;
+    color: var(--paper);
+    z-index: 80;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+  }
+
+  .screening.open {
+    display: flex;
+  }
+
+  .screening-close {
+    position: absolute;
+    left: 36px;
+    top: 28px;
+    color: var(--paper);
+    border-color: rgba(236, 232, 224, .55);
+  }
+
+  .screening-frame {
+    width: min(88vw, 900px);
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(236, 232, 224, .22);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 32px;
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, rgba(31, 63, 176, .22), transparent 68%);
+  }
+
+  .screening-gate {
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+  }
+
+  .screening-title {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: clamp(26px, 3.6vw, 48px);
+    letter-spacing: -.02em;
+  }
+
+  .screening-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    color: rgba(236, 232, 224, .72);
+  }
+
+  /* Phones (<= 767px) */
+  @media (max-width: 767px) {
+    .top {
+      height: 60px;
+      padding: 0 16px;
+    }
+
+    .brand {
+      gap: 10px;
+    }
+
+    .brand-line {
+      width: 22px;
+    }
+
+    .nav {
+      gap: 0;
+    }
+
+    .nav-link {
+      display: none;
+    }
+
+    .kanji {
+      font-size: 22vw;
+      opacity: .8;
+    }
+
+    .cap-title {
+      font-size: 27px;
+    }
+
+    .arr {
+      top: auto;
+      bottom: 118px;
+    }
+
+    .arr.prev {
+      left: 12px;
+    }
+
+    .arr.next {
+      left: auto;
+      right: 12px;
+    }
+
+    .tl {
+      left: 16px;
+      right: 16px;
+      bottom: 54px;
+    }
+
+    .tl-yr.odd-step {
+      display: none;
+    }
+
+    .foot {
+      left: 16px;
+      right: 16px;
+      bottom: 18px;
+    }
+
+    .detail {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .detail-close {
+      left: 16px;
+      top: 16px;
+    }
+
+    .detail-brand {
+      right: 16px;
+      top: 20px;
+      gap: 10px;
+    }
+
+    .detail-brand .brand-line {
+      width: 22px;
+    }
+
+    .detail-brand .brand-sub {
+      display: none;
+    }
+
+    .detail-grid {
+      grid-template-columns: 1fr;
+      height: auto;
+      padding: 72px 16px 40px;
+      gap: 28px;
+    }
+
+    .detail-poster {
+      order: -1;
+      height: auto;
+    }
+
+    .detail-poster svg {
+      height: 46svh;
+    }
+
+    .detail-title {
+      font-size: 42px;
+    }
+
+    .panel {
+      padding: 80px 16px 40px;
+    }
+
+    .film-row {
+      grid-template-columns: 52px 1fr;
+    }
+
+    .film-row-jp {
+      grid-column: 2;
+    }
+
+    .screening-close {
+      left: 16px;
+      top: 16px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div id="h-probe" aria-hidden="true"></div>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <a href="#archive" class="lbl" id="home-link">LEON VASARI</a>
+      <span class="brand-line" aria-hidden="true"></span>
+      <span class="lbl">FILM ARCHIVE</span>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <button type="button" class="lbl nav-link" data-panel="films">FILMS</button>
+      <button type="button" class="lbl nav-link" data-panel="about">ABOUT</button>
+      <button type="button" class="lbl nav-link" data-panel="journal">JOURNAL</button>
+      <button type="button" class="burger" id="burger-btn" aria-label="Open film index">
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="kanji l" aria-hidden="true">映画</div>
+  <div class="kanji r" aria-hidden="true">の記憶</div>
+
+  <div class="floor" aria-hidden="true"></div>
+
+  <section class="shelf" id="shelf" aria-label="Leon Vasari VHS Film Archive">
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <button type="button" class="play" id="play-btn" aria-label="Open film details">
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <polygon points="3,1.5 10.5,6 3,10.5" fill="currentColor" />
+    </svg>
+  </button>
+
+  <div class="cap" aria-live="polite">
+    <div class="mask" id="cap-title-mask"><span class="cap-title"></span></div>
+    <div class="mask" id="cap-sub-mask"><span class="lbl cap-sub"></span></div>
+    <div class="cap-rule" aria-hidden="true"></div>
+    <div class="mask" id="cap-meta-mask"><span class="cap-meta"></span></div>
+  </div>
+
+  <button type="button" class="arr prev" id="prev-btn" aria-label="Previous film">
+    <svg width="24" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <path d="M6 1L1 6l5 5M1 6h23" />
+    </svg>
+  </button>
+
+  <button type="button" class="arr next" id="next-btn" aria-label="Next film">
+    <svg width="24" height="12" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <path d="M18 1l5 5-5 5M23 6H0" />
+    </svg>
+  </button>
+
+  <div class="tl" id="timeline" role="slider" aria-label="Film archive timeline 1955 to 1990" aria-valuemin="1955" aria-valuemax="1990" aria-valuenow="1971" tabindex="0">
+    <div class="tl-line"></div>
+    <div class="tl-dot" id="tl-dot"></div>
+  </div>
+
+  <footer class="foot">
+    <span class="lbl">© LEON VASARI. ALL RIGHTS RESERVED.</span>
+    <div class="lbl foot-links">
+      <a href="#fb" id="link-fb">FB</a>
+      <span aria-hidden="true">/</span>
+      <a href="#tw" id="link-tw">TW</a>
+    </div>
+  </footer>
+
+  <!-- Detail sheet -->
+  <section class="detail" id="detail" aria-modal="true" role="dialog" aria-hidden="true">
+    <button type="button" class="lbl box detail-close" id="detail-close">CLOSE / 閉じる</button>
+    <div class="detail-brand">
+      <span class="lbl">LEON VASARI</span>
+      <span class="brand-line" aria-hidden="true"></span>
+      <span class="lbl brand-sub">FILM ARCHIVE</span>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-info">
+        <div class="d-mask"><span class="d-line lbl detail-sub" id="d-sub"></span></div>
+        <div class="d-mask"><h1 class="d-line detail-title" id="d-title"></h1></div>
+        <div class="d-mask"><span class="d-line detail-meta" id="d-meta"></span></div>
+        <div class="d-mask"><p class="d-line detail-syn" id="d-syn"></p></div>
+        <div class="d-mask"><span class="d-line detail-credit" id="d-credit">Written and directed by Leon Vasari. 監督作品</span></div>
+        <div class="d-mask">
+          <button type="button" class="d-line detail-watch" id="d-watch">
+            <span class="lbl">WATCH THE FILM / 映画を見る</span>
+          </button>
+        </div>
+      </div>
+      <div class="detail-poster">
+        <svg viewBox="0 0 474 900" aria-label="Film poster">
+          <defs>
+            <filter id="ink-bleed" filterUnits="userSpaceOnUse" x="-150" y="-150" width="774" height="1200">
+              <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            <mask id="ink-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="474" height="900">
+              <g filter="url(#ink-bleed)" id="ink-circles">
+                <circle cx="150" cy="330" r="0" fill="#fff" />
+                <circle cx="340" cy="600" r="0" fill="#fff" />
+                <circle cx="250" cy="120" r="0" fill="#fff" />
+                <circle cx="90" cy="760" r="0" fill="#fff" />
+                <circle cx="400" cy="250" r="0" fill="#fff" />
+                <circle cx="260" cy="860" r="0" fill="#fff" />
+                <circle cx="230" cy="470" r="0" fill="#fff" />
+              </g>
+            </mask>
+            <clipPath id="poster-clip">
+              <rect x="0" y="0" width="474" height="900" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#poster-clip)">
+            <image id="poster-img" mask="url(#ink-mask)" preserveAspectRatio="none" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secondary index / info panel -->
+  <section class="panel" id="panel" aria-modal="true" role="dialog" aria-hidden="true">
+    <button type="button" class="lbl box detail-close" id="panel-close">CLOSE / 閉じる</button>
+    <div class="detail-brand">
+      <span class="lbl">LEON VASARI</span>
+      <span class="brand-line" aria-hidden="true"></span>
+      <span class="lbl brand-sub">FILM ARCHIVE</span>
+    </div>
+    <div class="panel-inner" id="panel-body"></div>
+  </section>
+
+  <!-- Screening preview overlay -->
+  <section class="screening" id="screening" aria-modal="true" role="dialog" aria-hidden="true">
+    <button type="button" class="lbl box screening-close" id="screening-close">CLOSE / 閉じる</button>
+    <div class="screening-frame">
+      <div class="screening-gate">
+        <span class="lbl" id="scr-meta"></span>
+        <div class="screening-title" id="scr-title"></div>
+        <div class="screening-sub" id="scr-jp"></div>
+        <span class="lbl" style="opacity:.6; margin-top:12px;">35MM ARCHIVAL TRANSFER — REEL 01 PREPARED</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom cursor -->
+  <div class="cur" id="cur" aria-hidden="true">
+    <div class="cur-ring"></div>
+    <div class="cur-dot"></div>
+    <div class="cur-lbl">
+      <span>OPEN</span>
+      <span>開く</span>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const SHEET = {
+    covers: [
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_010644_837e04ca-2418-45c1-b8e0-0233265c4cd5.png&w=1744&q=85',
+      1744, 2336
+    ],
+    spines: [
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_010738_a3e47ead-18f2-4974-9468-06d16a25edc5.png&w=2688&q=85',
+      2688, 1152
+    ],
+    fix: [
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_010831_3ebb874b-93dc-433e-87ed-6299aba720f0.png&w=1520&q=85',
+      1520, 2688
+    ],
+    fix2: [
+      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261029_092020_f96bc094-db7b-46de-9298-074a24e0a3b8.png&w=1520&q=85',
+      1520, 2688
+    ]
+  };
+
+  const CROP = {
+    'spine-valley':   ['spines', 266, 31, 189, 1089],
+    'cover-valley':   ['covers', 497, 72, 344, 659],
+    'spine-bluehour': ['spines', 492, 31, 189, 1089],
+    'cover-bluehour': ['covers', 914, 72, 342, 659],
+    'spine-river':    ['fix',    197, 54, 324, 2566],
+    'cover-river':    ['covers', 1332, 72, 344, 659],
+    'spine-summer':   ['spines', 937, 31, 188, 1089],
+    'cover-summer':   ['covers', 74, 813, 344, 676],
+    'spine-green':    ['spines', 1157, 31, 185, 1090],
+    'cover-green':    ['covers', 497, 815, 344, 674],
+    'spine-noon':     ['spines', 44, 32, 184, 1088],
+    'cover-noon':     ['covers', 74, 72, 347, 659],
+    'spine-observer': ['fix2',   371, 15, 349, 2655],
+    'cover-observer': ['covers', 915, 815, 342, 675],
+    'spine-birds':    ['spines', 1573, 31, 183, 1089],
+    'cover-birds':    ['covers', 1331, 815, 345, 675],
+    'spine-storm':    ['fix2',   808, 15, 347, 2656],
+    'cover-storm':    ['covers', 74, 1571, 345, 681],
+    'spine-tide':     ['spines', 2012, 31, 188, 1089],
+    'cover-tide':     ['covers', 496, 1577, 343, 678],
+    'spine-war':      ['spines', 2236, 31, 189, 1089],
+    'cover-war':      ['covers', 913, 1579, 343, 676],
+    'spine-door':     ['spines', 2462, 31, 188, 1089],
+    'cover-door':     ['covers', 1331, 1579, 344, 677]
+  };
+
+  const FILMS = [
+    {
+      id: 'valley',
+      title: 'The Silent Valley',
+      romaji: 'SHIZUKANA TANI',
+      kanji: '静かな谷',
+      year: 1958,
+      genre: 'Drama',
+      min: 104,
+      synopsis: 'A schoolteacher returns to the mountain village that exiled her father, and finds the valley has kept every one of its secrets.'
+    },
+    {
+      id: 'bluehour',
+      title: 'The Blue Hour',
+      romaji: 'AO NO TOKI',
+      kanji: '青の刻',
+      year: 1962,
+      genre: 'Romance',
+      min: 97,
+      synopsis: 'Over one long evening in a harbour town, a widow and a stranger trade small lies until the light runs out.'
+    },
+    {
+      id: 'river',
+      title: 'River of Salt',
+      romaji: 'SHIO NO KAWA',
+      kanji: '塩の川',
+      year: 1964,
+      genre: 'Drama',
+      min: 121,
+      synopsis: 'Two brothers drag a salt barge downriver to a city that no longer wants anything they carry.'
+    },
+    {
+      id: 'summer',
+      title: 'The Last Summer',
+      romaji: 'SAIGO NO NATSU',
+      kanji: '最後の夏',
+      year: 1966,
+      genre: 'Drama',
+      min: 109,
+      synopsis: 'The summer before the dam floods their village, three friends set fire to everything they cannot take with them.'
+    },
+    {
+      id: 'green',
+      title: 'The Green Road',
+      romaji: 'MIDORI NO MICHI',
+      kanji: '緑の道',
+      year: 1969,
+      genre: 'Mystery',
+      min: 101,
+      synopsis: 'A surveyor mapping a forest road keeps finding the same footprints, always one day ahead of him.'
+    },
+    {
+      id: 'noon',
+      title: 'Noon in Ashes',
+      romaji: 'HAI NO SHOGO',
+      kanji: '灰の正午',
+      year: 1971,
+      genre: 'Western',
+      min: 112,
+      synopsis: 'A rider crosses a white desert to settle an old debt, and learns too late who sent him.'
+    },
+    {
+      id: 'observer',
+      title: 'The Observer',
+      romaji: 'KANSATSUSHA',
+      kanji: '観察者',
+      year: 1973,
+      genre: 'Thriller',
+      min: 96,
+      synopsis: 'A night watchman begins to suspect that the building he guards has started watching him back.'
+    },
+    {
+      id: 'birds',
+      title: 'The Fallen Birds',
+      romaji: 'OCHITA TORI',
+      kanji: '落ちた鳥',
+      year: 1975,
+      genre: 'Drama',
+      min: 118,
+      synopsis: 'When the birds stop singing over a frontier town, the mayor’s daughter is the only one who goes looking for the reason.'
+    },
+    {
+      id: 'storm',
+      title: 'Light in the Storm',
+      romaji: 'ARASHI NO HI',
+      kanji: '嵐の灯',
+      year: 1978,
+      genre: 'Drama',
+      min: 127,
+      synopsis: 'A lighthouse keeper and his son wait out a three-day storm with a shipwrecked sailor who will not give his name.'
+    },
+    {
+      id: 'tide',
+      title: 'The Long Tide',
+      romaji: 'NAGAI SHIO',
+      kanji: '長い潮',
+      year: 1981,
+      genre: 'Drama',
+      min: 99,
+      synopsis: 'A fisherman’s wife counts the tides on the harbour wall while her husband’s boat fails to come home.'
+    },
+    {
+      id: 'war',
+      title: 'A Quiet War',
+      romaji: 'SHIZUKANA SENSO',
+      kanji: '静かな戦争',
+      year: 1985,
+      genre: 'Comedy',
+      min: 103,
+      synopsis: 'Two neighbours fight a silent war over a garden wall for thirty years, and neither will say how it began.'
+    },
+    {
+      id: 'door',
+      title: 'Red Door',
+      romaji: 'AKAI TOBIRA',
+      kanji: '赤い扉',
+      year: 1989,
+      genre: 'Thriller',
+      min: 114,
+      synopsis: 'A projectionist follows a reel of unknown film through the corridors of a cinema on its final night.'
+    }
+  ];
+
+  // Preload the four sprite sheets on start
+  Object.values(SHEET).forEach(([url]) => {
+    const img = new Image();
+    img.src = url;
+  });
+
+  const N = FILMS.length;
+  const TOTAL = N * 3; // 36 tapes
+  const P = 1400;
+
+  const probe = document.getElementById('h-probe');
+  const shelfEl = document.getElementById('shelf');
+  const stageEl = document.getElementById('stage');
+  const playBtn = document.getElementById('play-btn');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const tlEl = document.getElementById('timeline');
+  const tlDot = document.getElementById('tl-dot');
+  const curEl = document.getElementById('cur');
+
+  const capTitleMask = document.getElementById('cap-title-mask');
+  const capSubMask = document.getElementById('cap-sub-mask');
+  const capMetaMask = document.getElementById('cap-meta-mask');
+
+  const detailEl = document.getElementById('detail');
+  const detailCloseBtn = document.getElementById('detail-close');
+  const dSub = document.getElementById('d-sub');
+  const dTitle = document.getElementById('d-title');
+  const dMeta = document.getElementById('d-meta');
+  const dSyn = document.getElementById('d-syn');
+  const dWatch = document.getElementById('d-watch');
+  const posterImg = document.getElementById('poster-img');
+  const inkCircles = Array.from(document.querySelectorAll('#ink-circles circle'));
+  const CIRCLE_SPEC = [
+    [150, 330, 0],
+    [340, 600, 120],
+    [250, 120, 220],
+    [90,  760, 300],
+    [400, 250, 360],
+    [260, 860, 420],
+    [230, 470, 180]
+  ];
+
+  const panelEl = document.getElementById('panel');
+  const panelBody = document.getElementById('panel-body');
+  const panelClose = document.getElementById('panel-close');
+  const screeningEl = document.getElementById('screening');
+  const screeningClose = document.getElementById('screening-close');
+
+  const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = reducedMotionMQ.matches;
+  reducedMotionMQ.addEventListener('change', e => {
+    reduced = e.matches;
+  });
+
+  // Measured geometry
+  let W = window.innerWidth;
+  let VH = window.innerHeight;
+  let H = 400;
+  let ws = 68;
+  let d = 210;
+  let gap = 14;
+  let U = 520;
+  let XS = new Float64Array(1);
+  let cyPx = VH * 0.41;
+
+  function clamp(v, a, b) {
+    return v < a ? a : (v > b ? b : v);
+  }
+
+  function smoothstep(t) {
+    t = clamp(t, 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  function applyCrop(el, key) {
+    const [sheetId, x, y, w, h] = CROP[key];
+    const [url, SW, SH] = SHEET[sheetId];
+    el.style.backgroundImage = `url("${url}")`;
+    el.style.backgroundSize = `${(SW / w) * 100}% ${(SH / h) * 100}%`;
+    el.style.backgroundPosition = `${(x / (SW - w)) * 100}% ${(y / (SH - h)) * 100}%`;
+  }
+
+  function measure() {
+    W = window.innerWidth;
+    VH = window.innerHeight;
+    H = probe.getBoundingClientRect().height || Math.min(VH * 0.47, W * 0.33);
+    ws = H * 142 / 840;
+    d = H * 474 / 900;
+    gap = H * 0.035;
+    U = W < 768 ? H * 1.05 : H * 1.3;
+    cyPx = VH * (W < 768 ? 0.43 : 0.41);
+
+    document.documentElement.style.setProperty('--ws', `${ws}px`);
+    document.documentElement.style.setProperty('--d', `${d}px`);
+
+    const steps = Math.ceil((3 * U) / 2) + 2;
+    XS = new Float64Array(steps);
+    XS[0] = 0;
+    for (let k = 1; k < steps; k++) {
+      const uMid = (k - 0.5) * 2;
+      XS[k] = XS[k - 1] + 2 / (1 + Math.pow(uMid / U, 1.6));
+    }
+
+    playBtn.style.left = `${W / 2}px`;
+    playBtn.style.top = `${cyPx}px`;
+  }
+
+  // Build 36 tapes
+  const tapes = [];
+  for (let v = 0; v < TOTAL; v++) {
+    const film = FILMS[v % N];
+    const el = document.createElement('div');
+    el.className = 'tape';
+    el.dataset.v = String(v);
+
+    const sp = document.createElement('div');
+    sp.className = 'face sp';
+    applyCrop(sp, `spine-${film.id}`);
+
+    const cv = document.createElement('div');
+    cv.className = 'face cv';
+    applyCrop(cv, `cover-${film.id}`);
+
+    el.appendChild(sp);
+    el.appendChild(cv);
+    stageEl.appendChild(el);
+    tapes.push({ v, film, el, sp, cv, lift: 0 });
+  }
+
+  // Build timeline ticks and labels (1955 - 1990)
+  for (let yr = 1955; yr <= 1990; yr++) {
+    const pct = ((yr - 1955) / 35) * 100;
+    const isMajor = yr % 5 === 0;
+    const tick = document.createElement('span');
+    tick.className = `tl-tick ${isMajor ? 'major' : 'minor'}`;
+    tick.style.left = `${pct}%`;
+    tlEl.appendChild(tick);
+
+    if (isMajor) {
+      const lbl = document.createElement('span');
+      lbl.className = 'tl-yr';
+      if (yr === 1955) lbl.classList.add('first');
+      if (yr === 1990) lbl.classList.add('last');
+      if ((yr - 1955) % 10 === 5) lbl.classList.add('odd-step');
+      lbl.style.left = `${pct}%`;
+      lbl.textContent = String(yr);
+      tlEl.appendChild(lbl);
+    }
+  }
+
+  // Arc math
+  function rel(v, sVal) {
+    let r = ((v - sVal) % TOTAL + TOTAL) % TOTAL;
+    if (r >= 18) r -= 36;
+    return r;
+  }
+
+  function B(r) {
+    if (Math.abs(r) < 1) return (r + Math.sin(Math.PI * r) / Math.PI) / 2;
+    return r < 0 ? -0.5 : 0.5;
+  }
+
+  function F(r) {
+    return r * (ws + gap) + (d - ws + 1.4 * gap) * B(r);
+  }
+
+  function scl(u) {
+    return 1 / (1 + Math.pow(Math.abs(u) / U, 1.6));
+  }
+
+  function xsc(u) {
+    const au = Math.abs(u);
+    const idx = au / 2;
+    const i0 = Math.floor(idx);
+    const f = idx - i0;
+    const val = i0 + 1 < XS.length
+      ? XS[i0] * (1 - f) + XS[i0 + 1] * f
+      : XS[XS.length - 1];
+    return (u < 0 ? -1 : 1) * val;
+  }
+
+  // State
+  let T = 5 + 12; // Starts on index 5 (Noon in Ashes)
+  let s = T;
+  let lastActive = -1;
+  let dotYear = FILMS[5].year;
+
+  let mx = W / 2;
+  let my = VH / 2;
+  let cx = mx;
+  let cy = my;
+  let hasPointer = false;
+  let tiltX = 0;
+  let tiltY = 0;
+
+  let dragging = false;
+  let dragged = false;
+  let dragStartX = 0;
+  let dragT0 = 0;
+  let activePointerId = null;
+  let hoveredV = -1;
+  let wheelTimer = null;
+
+  let detailOpen = false;
+  let detailFilm = FILMS[5];
+  let detailOpenTime = 0;
+  let detailAnims = [];
+  let detailClosing = false;
+
+  // Caption swap with mask slide
+  function swapLine(maskEl, text, className, dir, immediate) {
+    const oldSpans = Array.from(maskEl.children);
+    const next = document.createElement('span');
+    next.className = className;
+    next.textContent = text;
+    maskEl.appendChild(next);
+
+    if (immediate || reduced || oldSpans.length === 0 || !oldSpans[0].textContent) {
+      oldSpans.forEach(sp => sp.remove());
+      return;
+    }
+
+    const dur = 650;
+    const ease = 'cubic-bezier(.2,.8,.2,1)';
+
+    next.animate(
+      [
+        { transform: `translateY(${dir * 105}%)` },
+        { transform: 'translateY(0%)' }
+      ],
+      { duration: dur, easing: ease, fill: 'both' }
+    );
+
+    oldSpans.forEach(old => {
+      const curTransform = getComputedStyle(old).transform;
+      const from = curTransform && curTransform !== 'none' ? curTransform : 'translateY(0%)';
+      const anim = old.animate(
+        [
+          { transform: from },
+          { transform: `translateY(${-dir * 105}%)` }
+        ],
+        { duration: dur, easing: ease, fill: 'both' }
+      );
+      anim.finished.then(() => {
+        old.remove();
+      }).catch(() => {
+        old.remove();
+      });
+    });
+  }
+
+  function updateCaption(idx, dir, immediate) {
+    const f = FILMS[idx];
+    swapLine(capTitleMask, f.title, 'cap-title', dir, immediate);
+    swapLine(capSubMask, `${f.romaji} / ${f.kanji}`, 'lbl cap-sub', dir, immediate);
+    swapLine(capMetaMask, `${f.year} — ${f.genre.toUpperCase()}`, 'cap-meta', dir, immediate);
+    tlEl.setAttribute('aria-valuenow', String(f.year));
+  }
+
+  function getActiveCoverEl() {
+    const targetV = ((Math.round(s) % TOTAL) + TOTAL) % TOTAL;
+    return tapes[targetV].cv;
+  }
+
+  function renderShelf(dt, onCover) {
+    for (let i = 0; i < TOTAL; i++) {
+      const tape = tapes[i];
+      const r = rel(tape.v, s);
+      const o = smoothstep(Math.max(0, 1 - Math.abs(r)));
+      const u = F(r);
+
+      if (Math.abs(u) > U * 1.95) {
+        tape.el.style.display = 'none';
+        tape.lift = 0;
+        continue;
+      }
+      tape.el.style.display = '';
+
+      const targetLift = (tape.v === hoveredV && Math.abs(r) > 0.5 && !dragging && !detailOpen) ? 1 : 0;
+      if (reduced) {
+        tape.lift = targetLift;
+      } else {
+        tape.lift += (targetLift - tape.lift) * (1 - Math.exp(-12 * dt));
+      }
+
+      const sc = scl(u);
+      const k = 1 / sc;
+      const z = P * (1 - k) + o * H * 0.1;
+      const x = xsc(u) * k;
+      const y = (H * 0.5 * (1 - sc) * 0.42 + o * H * 0.012 - tape.lift * H * 0.05) * k;
+      const sgn = u < 0 ? -1 : (u > 0 ? 1 : 0);
+      const ry = sgn * Math.min(1, Math.abs(u) / U) * 26 * (1 - o) - 90 * o + tiltY * o;
+      const rx = tiltX * o;
+
+      tape.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      tape.el.style.zIndex = String(Math.round(3000 + z));
+
+      const spShade = Math.min(0.6, o * 0.55 + (1 - sc) * 0.32);
+      const cvShade = (1 - o) * 0.82;
+      tape.sp.style.setProperty('--shade', spShade.toFixed(3));
+      tape.cv.style.setProperty('--shade', cvShade.toFixed(3));
+    }
+
+    const ps = detailOpen ? 0 : smoothstep(Math.max(0, 1 - Math.abs(T - s) * 3));
+    playBtn.style.transform = `translate(-50%, -50%) scale(${ps.toFixed(3)})`;
+    playBtn.style.pointerEvents = ps > 0.2 && !detailOpen ? 'auto' : 'none';
+  }
+
+  function openDetail(filmIdx) {
+    if (detailOpen || detailClosing) return;
+    detailOpen = true;
+    detailFilm = FILMS[filmIdx];
+
+    // 1. Snap T & s, render shelf flat so cover rect is accurate
+    T = Math.round(T);
+    s = T;
+    tiltX = 0;
+    tiltY = 0;
+    renderShelf(0.016, false);
+
+    // Fill texts
+    dSub.textContent = `${detailFilm.romaji} / ${detailFilm.kanji}`;
+    dTitle.textContent = detailFilm.title;
+    dMeta.textContent = `${detailFilm.year} / ${detailFilm.genre} / ${detailFilm.min} min`;
+    dSyn.textContent = detailFilm.synopsis;
+
+    // Aim poster SVG <image>
+    const [sheetId, cxCrop, cyCrop, cw, ch] = CROP[`cover-${detailFilm.id}`];
+    const [url, SW, SH] = SHEET[sheetId];
+    posterImg.setAttribute('href', url);
+    posterImg.setAttribute('x', String(-cxCrop * 474 / cw));
+    posterImg.setAttribute('y', String(-cyCrop * 900 / ch));
+    posterImg.setAttribute('width', String(SW * 474 / cw));
+    posterImg.setAttribute('height', String(SH * 900 / ch));
+
+    // Reset circle radii to 0
+    inkCircles.forEach(c => c.setAttribute('r', '0'));
+
+    // 2. Read cover face projected rect
+    const coverEl = getActiveCoverEl();
+    const r = coverEl.getBoundingClientRect();
+    const fromClip = `inset(${r.top}px ${W - r.right}px ${VH - r.bottom}px ${r.left}px round 3px)`;
+    const toClip = 'inset(0px 0px 0px 0px round 0px)';
+
+    detailEl.style.display = 'block';
+    detailEl.setAttribute('aria-hidden', 'false');
+    detailEl.scrollTop = 0;
+
+    detailAnims.forEach(a => a.cancel());
+    detailAnims = [];
+
+    // 3. Sheet clip-path grows out of cover
+    const sheetAnim = detailEl.animate(
+      [{ clipPath: fromClip }, { clipPath: toClip }],
+      {
+        duration: reduced ? 1 : 1050,
+        easing: 'cubic-bezier(.76,0,.18,1)',
+        fill: 'both'
+      }
+    );
+    detailAnims.push(sheetAnim);
+
+    // 4. Staggered text line reveals
+    const lines = Array.from(detailEl.querySelectorAll('.d-line'));
+    lines.forEach((line, i) => {
+      const a = line.animate(
+        [
+          { transform: 'translateY(110%)' },
+          { transform: 'translateY(0%)' }
+        ],
+        {
+          duration: reduced ? 1 : 900,
+          delay: reduced ? 0 : 620 + i * 75,
+          easing: 'cubic-bezier(.2,.8,.2,1)',
+          fill: 'both'
+        }
+      );
+      detailAnims.push(a);
+    });
+
+    // 5. Ink bleed timing (starts 5s in past under reduced motion)
+    detailOpenTime = performance.now() - (reduced ? 5000 : 0);
+  }
+
+  function closeDetail() {
+    if (!detailOpen || detailClosing) return;
+    detailClosing = true;
+
+    const coverEl = getActiveCoverEl();
+    const r = coverEl.getBoundingClientRect();
+    const toClip = `inset(${r.top}px ${W - r.right}px ${VH - r.bottom}px ${r.left}px round 3px)`;
+
+    const closeAnim = detailEl.animate(
+      [
+        { clipPath: 'inset(0px 0px 0px 0px round 0px)' },
+        { clipPath: toClip }
+      ],
+      {
+        duration: reduced ? 1 : 850,
+        easing: 'cubic-bezier(.76,0,.18,1)',
+        fill: 'both'
+      }
+    );
+
+    closeAnim.finished.then(() => {
+      detailAnims.forEach(a => a.cancel());
+      detailAnims = [];
+      closeAnim.cancel();
+      detailEl.style.display = 'none';
+      detailEl.setAttribute('aria-hidden', 'true');
+      detailOpen = false;
+      detailClosing = false;
+    }).catch(() => {
+      detailEl.style.display = 'none';
+      detailOpen = false;
+      detailClosing = false;
+    });
+  }
+
+  // Secondary panels (FILMS / ABOUT / JOURNAL)
+  function openPanel(kind) {
+    if (kind === 'films') {
+      const rows = FILMS.map((f, idx) => `
+        <button type="button" class="film-row" data-jump="${idx}">
+          <span class="film-row-yr">${f.year}</span>
+          <span class="film-row-title">${f.title}</span>
+          <span class="lbl film-row-jp">${f.romaji} / ${f.kanji}</span>
+        </button>
+      `).join('');
+      panelBody.innerHTML = `
+        <span class="lbl" style="color:var(--cobalt);">CATALOGUE / 1958 — 1989</span>
+        <h2 class="panel-head">Selected Works</h2>
+        <div class="film-list">${rows}</div>
+      `;
+      panelBody.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-jump'));
+          jumpToFilm(idx);
+          closePanel();
+        });
+      });
+    } else if (kind === 'about') {
+      panelBody.innerHTML = `
+        <span class="lbl" style="color:var(--cobalt);">BIOGRAPHY / 監督について</span>
+        <h2 class="panel-head">Leon Vasari</h2>
+        <p class="panel-prose">Working across three decades between coastal provinces and studio soundstages, Leon Vasari built a quiet, unmistakable body of twelve feature films from 1958 to 1989.</p>
+        <p class="panel-prose">This archive preserves the surviving domestic VHS editions—each sleeve printed in two-plate cobalt and vermilion ink—catalogued in chronological sequence.</p>
+      `;
+    } else if (kind === 'journal') {
+      panelBody.innerHTML = `
+        <span class="lbl" style="color:var(--cobalt);">RESTORATION NOTES / 記録</span>
+        <h2 class="panel-head">Archive Journal</h2>
+        <p class="panel-prose">All twelve magnetic tape masters have been inspected, photographed under raking daylight, and cross-referenced against original 1958–1989 theatrical release sheets.</p>
+        <p class="panel-prose">Every spine wear mark, faded cardboard crease, and halftone plate registration remains untouched to honour the physical life of the collection.</p>
+      `;
+    }
+    panelEl.classList.add('open');
+    panelEl.setAttribute('aria-hidden', 'false');
+  }
+
+  function closePanel() {
+    panelEl.classList.remove('open');
+    panelEl.setAttribute('aria-hidden', 'true');
+  }
+
+  function openScreening() {
+    document.getElementById('scr-meta').textContent = `${detailFilm.year} — ${detailFilm.genre.toUpperCase()} — ${detailFilm.min} MIN`;
+    document.getElementById('scr-title').textContent = detailFilm.title;
+    document.getElementById('scr-jp').textContent = `${detailFilm.romaji} / ${detailFilm.kanji}`;
+    screeningEl.classList.add('open');
+    screeningEl.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeScreening() {
+    screeningEl.classList.remove('open');
+    screeningEl.setAttribute('aria-hidden', 'true');
+  }
+
+  function jumpToFilm(targetIdx) {
+    const cur = ((Math.round(T) % N) + N) % N;
+    let delta = targetIdx - cur;
+    if (delta > 6) delta -= N;
+    if (delta < -6) delta += N;
+    T = Math.round(T) + delta;
+  }
+
+  // Event listeners
+  document.querySelectorAll('[data-panel]').forEach(btn => {
+    btn.addEventListener('click', () => openPanel(btn.getAttribute('data-panel')));
+  });
+  document.getElementById('burger-btn').addEventListener('click', () => openPanel('films'));
+  panelClose.addEventListener('click', closePanel);
+  document.getElementById('home-link').addEventListener('click', e => {
+    e.preventDefault();
+    closePanel();
+    closeScreening();
+    if (detailOpen) closeDetail();
+    jumpToFilm(5);
+  });
+
+  dWatch.addEventListener('click', openScreening);
+  screeningClose.addEventListener('click', closeScreening);
+  detailCloseBtn.addEventListener('click', closeDetail);
+
+  playBtn.addEventListener('click', () => {
+    const activeIdx = ((Math.round(s) % N) + N) % N;
+    openDetail(activeIdx);
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (!detailOpen) T = Math.round(T) - 1;
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (!detailOpen) T = Math.round(T) + 1;
+  });
+
+  // Keyboard navigation
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (screeningEl.classList.contains('open')) {
+        closeScreening();
+      } else if (panelEl.classList.contains('open')) {
+        closePanel();
+      } else if (detailOpen) {
+        closeDetail();
+      }
+      return;
+    }
+    if (detailOpen || panelEl.classList.contains('open') || screeningEl.classList.contains('open')) return;
+    if (e.key === 'ArrowLeft') {
+      T = Math.round(T) - 1;
+    } else if (e.key === 'ArrowRight') {
+      T = Math.round(T) + 1;
+    } else if (e.key === 'Enter' && document.activeElement !== tlEl) {
+      const activeIdx = ((Math.round(s) % N) + N) % N;
+      openDetail(activeIdx);
+    }
+  });
+
+  // Pointer tracking for cursor, cover tilt, and shelf hover
+  window.addEventListener('pointermove', e => {
+    mx = e.clientX;
+    my = e.clientY;
+    if (!hasPointer) {
+      hasPointer = true;
+      cx = mx;
+      cy = my;
+      curEl.classList.add('vis');
+    }
+
+    if (dragging && e.pointerId === activePointerId) {
+      const dx = e.clientX - dragStartX;
+      if (!dragged && Math.abs(dx) > 5) {
+        dragged = true;
+      }
+      if (dragged) {
+        T = dragT0 - dx / (ws + gap);
+      }
+    }
+  });
+
+  shelfEl.addEventListener('pointerdown', e => {
+    if (detailOpen || e.button > 0) return;
+    activePointerId = e.pointerId;
+    dragStartX = e.clientX;
+    dragT0 = T;
+    dragging = true;
+    dragged = false;
+  });
+
+  window.addEventListener('pointerup', e => {
+    if (!dragging || e.pointerId !== activePointerId) return;
+    dragging = false;
+    activePointerId = null;
+    if (dragged) {
+      T = Math.round(T);
+      setTimeout(() => { dragged = false; }, 0);
+    }
+  });
+
+  window.addEventListener('pointercancel', e => {
+    if (!dragging || e.pointerId !== activePointerId) return;
+    dragging = false;
+    activePointerId = null;
+    if (dragged) T = Math.round(T);
+    dragged = false;
+  });
+
+  shelfEl.addEventListener('pointerover', e => {
+    const tapeEl = e.target.closest('.tape');
+    hoveredV = tapeEl ? Number(tapeEl.dataset.v) : -1;
+  });
+
+  shelfEl.addEventListener('pointerout', e => {
+    if (!e.relatedTarget || !shelfEl.contains(e.relatedTarget)) {
+      hoveredV = -1;
+    }
+  });
+
+  shelfEl.addEventListener('click', e => {
+    if (dragged || detailOpen) return;
+    const tapeEl = e.target.closest('.tape');
+    if (!tapeEl) return;
+    const v = Number(tapeEl.dataset.v);
+    const r = rel(v, s);
+    if (Math.abs(r) < 0.5) {
+      openDetail(((Math.round(s) % N) + N) % N);
+    } else {
+      T = Math.round(T + r);
+    }
+  });
+
+  // Wheel navigation
+  window.addEventListener('wheel', e => {
+    if (detailOpen || panelEl.classList.contains('open') || screeningEl.classList.contains('open')) return;
+    e.preventDefault();
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    T += (delta / (ws + gap)) * 0.5;
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => {
+      T = Math.round(T);
+    }, 160);
+  }, { passive: false });
+
+  // Timeline click
+  tlEl.addEventListener('click', e => {
+    if (detailOpen) return;
+    const rect = tlEl.getBoundingClientRect();
+    const yr = 1955 + clamp((e.clientX - rect.left) / rect.width, 0, 1) * 35;
+    let bestIdx = 0;
+    let bestDiff = Infinity;
+    for (let i = 0; i < N; i++) {
+      const diff = Math.abs(FILMS[i].year - yr);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestIdx = i;
+      }
+    }
+    jumpToFilm(bestIdx);
+  });
+
+  // Resize
+  window.addEventListener('resize', measure);
+
+  // Initialize
+  measure();
+  updateCaption(5, 1, true);
+  lastActive = 5;
+  tlDot.style.left = `${((dotYear - 1955) / 35) * 100}%`;
+
+  // Single requestAnimationFrame loop
+  let prevTime = performance.now();
+
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - prevTime) / 1000));
+    prevTime = now;
+
+    // Spring
+    if (reduced) {
+      s = T;
+    } else {
+      const k = dragging ? 18 : 5.2;
+      s += (T - s) * (1 - Math.exp(-k * dt));
+      if (Math.abs(T - s) < 1e-4 && !dragging) s = T;
+    }
+
+    // Wrap loops when passing +-4 loops (48 films = 4*12)
+    if (Math.abs(s - 17) > 48) {
+      const shift = Math.round((s - 17) / TOTAL) * TOTAL;
+      s -= shift;
+      T -= shift;
+      dragT0 -= shift;
+    }
+
+    // Active film caption swap
+    const activeIdx = ((Math.round(s) % N) + N) % N;
+    if (activeIdx !== lastActive) {
+      const dir = T >= s ? 1 : -1;
+      updateCaption(activeIdx, dir, false);
+      lastActive = activeIdx;
+    }
+
+    // Timeline dot interpolation
+    const fl = Math.floor(s);
+    const i0 = ((fl % N) + N) % N;
+    const i1 = (i0 + 1) % N;
+    const frac = s - fl;
+    const y0 = FILMS[i0].year;
+    const y1 = FILMS[i1].year;
+    const targetYear = Math.abs(y1 - y0) > 15
+      ? (frac < 0.5 ? y0 : y1)
+      : y0 + (y1 - y0) * frac;
+
+    if (reduced || Math.abs(targetYear - dotYear) > 6) {
+      dotYear = targetYear;
+    } else {
+      dotYear += (targetYear - dotYear) * (1 - Math.exp(-14 * dt));
+    }
+    tlDot.style.left = `${((dotYear - 1955) / 35) * 100}%`;
+
+    // Cover tilt
+    const settled = Math.abs(T - s) < 0.3;
+    const onCover = !detailOpen && settled && hasPointer &&
+      Math.abs(mx - W / 2) <= 0.55 * d &&
+      Math.abs(my - cyPx) <= 0.55 * H;
+
+    let targetTiltY = 0;
+    let targetTiltX = 0;
+    if (onCover) {
+      targetTiltY = ((mx - W / 2) / (0.55 * d)) * 8;
+      targetTiltX = -((my - cyPx) / (H / 2)) * 5;
+    } else if (hasPointer && !detailOpen) {
+      targetTiltY = ((mx - W / 2) / W) * 4;
+      targetTiltX = 0;
+    }
+
+    if (reduced) {
+      tiltX = targetTiltX;
+      tiltY = targetTiltY;
+    } else {
+      const tiltEase = 1 - Math.exp(-7 * dt);
+      tiltX += (targetTiltX - tiltX) * tiltEase;
+      tiltY += (targetTiltY - tiltY) * tiltEase;
+    }
+
+    // Render 3D shelf
+    renderShelf(dt, onCover);
+
+    // Detail ink blot reveal
+    if (detailOpen) {
+      const elapsed = now - detailOpenTime;
+      for (let i = 0; i < inkCircles.length; i++) {
+        const [, , delay] = CIRCLE_SPEC[i];
+        const t = clamp((elapsed - 520 - delay) / 1250, 0, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        inkCircles[i].setAttribute('r', (eased * 720).toFixed(1));
+      }
+    }
+
+    // Custom cursor smoothing & states
+    if (hasPointer) {
+      const curEase = reduced ? 1 : 1 - Math.exp(-16 * dt);
+      cx += (mx - cx) * curEase;
+      cy += (my - cy) * curEase;
+      curEl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+
+      const elUnder = document.elementFromPoint(mx, my);
+      const overBtn = Boolean(elUnder && elUnder.closest('a, button:not(#play-btn), .tl, .film-row'));
+      const tapeUnder = elUnder && elUnder.closest('.tape');
+      const overOtherTape = !detailOpen && Boolean(tapeUnder && Math.abs(rel(Number(tapeUnder.dataset.v), s)) > 0.5);
+
+      curEl.classList.toggle('open', onCover && !overBtn);
+      curEl.classList.toggle('btn', overBtn);
+      curEl.classList.toggle('spine', !onCover && !overBtn && overOtherTape);
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
